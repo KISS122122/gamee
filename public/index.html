@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多人着色游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🎨 多人着色游戏</h1>
+            <div class="game-stats">
+                <span id="playerCount">玩家: 0</span>
+                <span id="connectionStatus" class="status-disconnected">● 未连接</span>
+            </div>
+        </header>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="colorPicker">选择颜色:</label>
+                <input type="color" id="colorPicker" value="#ff0000">
+            </div>
+            <div class="control-group">
+                <label for="playerName">玩家名称:</label>
+                <input type="text" id="playerName" placeholder="输入你的名字" maxlength="10">
+            </div>
+            <div class="control-group">
+                <button id="clearBtn" class="btn btn-danger">🗑️ 清空地图</button>
+                <button id="joinBtn" class="btn btn-primary">🎮 加入游戏</button>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            <div class="game-info">
+                <h3>游戏说明</h3>
+                <ul>
+                    <li>点击画布移动你的玩家</li>
+                    <li>移动时会给地图着色</li>
+                    <li>与其他玩家一起创作艺术</li>
+                    <li>支持最多100人同时游戏</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="players-panel">
+            <h3>在线玩家</h3>
+            <div id="playersList" class="players-list">
+                <p class="no-players">暂无玩家</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
